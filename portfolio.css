@@ -1,0 +1,998 @@
+/* ---------- 1. Universal selector + box model ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- 2. Page (body) ---------- */
+body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #3d5a5d;
+    background: linear-gradient(to bottom, #dceab2, #b3d6c6, #a8ccc9);
+    padding: 30px 15px;
+    direction: ltr;
+    text-align: left;
+    min-height: 100vh;
+}
+
+/* centered page column */
+header,
+main,
+footer {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ---------- 3. Headings ---------- */
+h1, h2, h3 {
+    font-family: 'Inter', sans-serif;
+    color: #1f3a3d;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+h4 {
+    font-size: 1rem;
+    color: #6f8a14;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+/* ---------- 4. Header (FLEXBOX: column, centered) ---------- */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #f6faee;
+    border-bottom: 3px solid #2f8a92;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(31, 58, 61, 0.18);
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #2f8a92, 0 0 20px rgba(47, 138, 146, 0.4);
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 1.1rem;
+}
+
+header em {
+    font-style: italic;
+    color: #2f8a92;
+}
+
+/* profile photo */
+figure {
+    margin-top: 20px;
+}
+
+figure img {
+    border: 3px solid #2f8a92;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #2f8a92, 0 0 30px rgba(47, 138, 146, 0.3);
+}
+
+figcaption {
+    font-size: 0.875em;
+    color: #5d7b7d;
+    margin-top: 10px;
+}
+
+/* ---------- 5. Navigation (FLEXBOX: wrapping row) ---------- */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(31, 58, 61, 0.15);
+    font-size: 0; /* hides the "|" separators written in the HTML */
+}
+
+nav a {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #3d5a5d;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover {
+    background-color: rgba(47, 138, 146, 0.2);
+    color: #1f3a3d;
+    text-decoration: none;
+}
+
+/* ---------- 6. Links ---------- */
+a {
+    color: #2f8a92;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #2f8a92;
+    text-decoration: underline;
+}
+
+/* arrow after external links */
+a[href^="https"]::after {
+    content: " ↗";
+    color: #2f8a92;
+}
+
+/* ---------- 7. Horizontal lines ---------- */
+hr {
+    border: none;
+    border-top: 1px solid rgba(31, 58, 61, 0.15);
+    margin: 25px 0;
+}
+
+main hr {
+    display: none;
+}
+
+/* ---------- 8. MAIN LAYOUT (GRID: 2 columns) ---------- */
+main {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;   /* fills empty gaps with later sections */
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* sections as cards */
+section {
+    background-color: #f6faee;
+    border: 1px solid rgba(31, 58, 61, 0.10);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(31, 58, 61, 0.14);
+    min-width: 0; /* lets wide tables shrink inside the grid */
+}
+
+/* wide sections take the full row */
+#skills,
+#experience,
+#projects,
+#schedule {
+    grid-column: 1 / -1;
+}
+
+/* section title with decorative line */
+h2 {
+    font-size: 1.8rem;
+    color: #2f8a92;
+    margin-bottom: 15px;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: #2f8a92;
+    margin-top: 8px;
+}
+
+h2 + p {
+    font-size: 1.1rem;
+    color: #3d5a5d;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* ---------- 9. Inline text elements ---------- */
+strong {
+    color: #1f3a3d;
+    font-weight: 700;
+}
+
+mark {
+    background-color: yellow;
+    color: #000;
+    padding: 2px 5px;
+    border-radius: 5px;
+}
+
+sup {
+    color: #2f8a92;
+}
+
+del {
+    color: #b5534a;
+    text-decoration: line-through;
+}
+
+ins {
+    color: #2f8a92;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+small {
+    font-size: 0.875em;
+    color: #5d7b7d;
+}
+
+/* ---------- 10. Lists ---------- */
+ul,
+ol {
+    padding-left: 25px;
+    margin-bottom: 12px;
+}
+
+li {
+    margin-bottom: 3px;
+}
+
+ul ul {
+    margin-top: 3px;
+    margin-bottom: 8px;
+}
+
+ul ul li {
+    color: #5d7b7d;
+}
+
+li:first-child {
+    color: #2f8a92;
+    font-weight: 600;
+}
+
+/* Soft skills as pills (FLEXBOX: wrapping row) */
+#skills > ul:last-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding-left: 0;
+}
+
+#skills > ul:last-of-type li {
+    margin-bottom: 0;
+    padding: 5px 16px;
+    border: 1px solid #2f8a92;
+    border-radius: 20px;
+    background-color: rgba(47, 138, 146, 0.12);
+    color: #1f3a3d;
+    font-weight: 600;
+}
+
+/* ---------- 11. Definition list (GRID: term | description) ---------- */
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 20px;
+    align-items: baseline;
+}
+
+dt {
+    color: #2f8a92;
+    font-weight: 700;
+}
+
+dd {
+    padding-left: 0;
+}
+
+/* ---------- 12. Tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    border: 2px solid #2f8a92;
+}
+
+caption {
+    color: #1f3a3d;
+    font-weight: 600;
+    text-align: left;
+    padding-bottom: 8px;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border: 1px solid #a8ccc9;
+    text-align: left;
+}
+
+th {
+    color: #2f8a92;
+    background-color: rgba(47, 138, 146, 0.15);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(31, 58, 61, 0.04);
+}
+
+tbody tr:nth-child(odd) {
+    background: rgba(31, 58, 61, 0.08);
+}
+
+tbody tr:hover {
+    background: rgba(47, 138, 146, 0.15);
+}
+
+tfoot td {
+    font-weight: 700;
+    color: #1f3a3d;
+    background: rgba(47, 138, 146, 0.15);
+}
+
+td[colspan],
+td[rowspan] {
+    text-align: center;
+    color: #1f3a3d;
+    background-color: rgba(117, 185, 190, 0.35);
+}
+
+/* ---------- 14. Responsive: single column on small screens ---------- */
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    #skills,
+    #experience,
+    #projects,
+    #schedule {
+        grid-column: auto;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    dl {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    dd {
+        margin-bottom: 10px;
+    }
+}
+
+
+/* =========================================
+   15. Footer: Contact + Copyright (FLEXBOX)
+   ========================================= */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 25px;
+    padding: 30px 25px 20px;
+    background-color: #f6faee;
+    border: 1px solid rgba(31, 58, 61, 0.10);
+    border-bottom: 3px solid #2f8a92;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(31, 58, 61, 0.14);
+}
+
+/* title + centered green line */
+footer h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* contact cards in a wrapping row */
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    list-style: none;
+}
+
+.contact-list li {
+    flex: 1 1 200px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 0;
+    padding: 14px 16px;
+    border: 1px solid rgba(47, 138, 146, 0.4);
+    border-radius: 10px;
+    background-color: rgba(47, 138, 146, 0.08);
+    color: #3d5a5d;
+    font-weight: 400;
+}
+
+.contact-list span {
+    color: #2f8a92;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.contact-list a {
+    overflow-wrap: anywhere;
+}
+
+/* Back to Top as a pill button */
+.back-to-top {
+    display: inline-block;
+    padding: 8px 22px;
+    border: 1px solid #2f8a92;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.back-to-top:hover {
+    background-color: #2f8a92;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* copyright line under the contact info */
+.copyright {
+    width: 100%;
+    margin-top: 25px;
+    margin-bottom: 0;
+    padding-top: 15px;
+    border-top: 1px solid rgba(31, 58, 61, 0.15);
+}
+
+
+/* =========================================================
+   16. Portfolio: animated cards
+   (custom properties, animations, transitions, transforms)
+   ========================================================= */
+
+/* ---------- 1. Custom properties (design tokens) ---------- */
+#portfolio {
+    --card-bg: #f6faee;
+    --card-radius: 14px;
+    --card-accent: #2f8a92;        /* default accent, cards can override */
+    --card-accent-2: #c7d66d;      /* second colour for gradients */
+    --card-text: #3d5a5d;
+    --lift: -10px;                 /* how far a card rises on hover */
+    --tilt: 2deg;                  /* card tilt on hover */
+    --speed: 0.35s;                /* shared transition speed */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --stagger: 0.12s;              /* delay between cards on load */
+}
+
+/* portfolio section takes the full row of the main grid */
+#portfolio {
+    grid-column: 1 / -1;
+}
+
+/* ---------- 2. Grid ---------- */
+.pf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 20px;
+    perspective: 1000px;           /* gives the tilt a 3D feel */
+}
+
+/* ---------- 3. Card ---------- */
+.pf-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    border: 1px solid rgba(31, 58, 61, 0.08);
+    border-radius: var(--card-radius);
+    box-shadow: 0 4px 14px rgba(31, 58, 61, 0.16);
+    transform-origin: center bottom;
+
+    /* entrance animation, staggered with --i set inline in the HTML */
+    opacity: 0;
+    animation: pf-enter 0.7s var(--ease) forwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+
+    transition:
+        transform var(--speed) var(--ease),
+        box-shadow var(--speed) var(--ease),
+        border-color var(--speed);
+}
+
+/* glowing accent border that fades in on hover */
+.pf-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--card-accent), var(--card-accent-2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--speed);
+    pointer-events: none;
+}
+
+.pf-card:hover,
+.pf-card:focus-within {
+    transform: translateY(var(--lift)) rotateX(4deg) rotate(calc(var(--tilt) * -0.5));
+    box-shadow: 0 18px 35px rgba(31, 58, 61, 0.25),
+                0 0 25px color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+
+.pf-card:hover::before,
+.pf-card:focus-within::before {
+    opacity: 1;
+}
+
+/* ---------- 4. Thumbnail + icon ---------- */
+.pf-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 130px;
+    background: linear-gradient(135deg, var(--card-accent), var(--card-accent-2));
+    background-size: 160% 160%;
+    animation: pf-gradient 8s ease-in-out infinite alternate;
+    overflow: hidden;
+}
+
+.pf-icon {
+    font-size: 3.2rem;
+    display: inline-block;
+    filter: drop-shadow(0 4px 8px rgba(31, 58, 61, 0.16));
+    transition: transform 0.5s var(--ease);
+    animation: pf-float 3.5s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.7s);   /* desync the floating icons */
+}
+
+.pf-card:hover .pf-icon {
+    transform: scale(1.35) rotate(-10deg);
+}
+
+/* ---------- 5. Body text ---------- */
+.pf-body {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    justify-items: start;
+    padding: 18px;
+    gap: 12px;
+}
+
+.pf-body h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #1f3a3d;
+    transition: color var(--speed);
+}
+
+.pf-card:hover .pf-body h3 {
+    color: var(--card-accent);
+}
+
+.pf-body p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--card-text);
+}
+
+/* ---------- 6. Tags ---------- */
+.pf-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pf-tag {
+    padding: 3px 11px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1f3a3d;
+    border: 1px solid var(--card-accent);
+    border-radius: 20px;
+    background-color: color-mix(in srgb, var(--card-accent) 15%, transparent);
+    transition: transform 0.25s var(--ease), background-color 0.25s;
+}
+
+.pf-tag:hover {
+    transform: translateY(-3px) scale(1.08);
+    background-color: color-mix(in srgb, var(--card-accent) 40%, transparent);
+}
+
+/* ---------- 7. Link button ---------- */
+.pf-link {
+    position: relative;
+    padding: 7px 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--card-accent);
+    border: 1px solid var(--card-accent);
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 0;
+    transition: color var(--speed), transform 0.25s var(--ease);
+}
+
+/* fill slides in from the left on hover */
+.pf-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--card-accent);
+    transform: translateX(-101%);
+    transition: transform var(--speed) var(--ease);
+    z-index: -1;
+}
+
+.pf-link:hover,
+.pf-link:focus-visible {
+    color: #1f3a3d;
+    text-decoration: none;
+    transform: scale(1.05);
+}
+
+.pf-link:hover::before,
+.pf-link:focus-visible::before {
+    transform: translateX(0);
+}
+
+/* the arrow from cv-style.css nudges right on hover */
+.pf-link::after {
+    display: inline-block;
+    color: inherit;
+    transition: transform 0.25s var(--ease);
+}
+
+.pf-link:hover::after {
+    transform: translateX(4px);
+}
+
+.pf-link:focus-visible {
+    outline: 2px solid #1f3a3d;
+    outline-offset: 3px;
+}
+
+/* ---------- 8. Keyframes ---------- */
+@keyframes pf-enter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pf-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-9px) rotate(4deg); }
+}
+
+@keyframes pf-gradient {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+}
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 768px) {
+    #portfolio {
+        grid-column: auto;
+    }
+
+    .pf-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #portfolio {
+        --lift: -6px;
+    }
+}
+
+/* ---------- 10. Accessibility: respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .pf-card,
+    .pf-thumb,
+    .pf-icon {
+        animation: none;
+        opacity: 1;
+    }
+
+    .pf-card,
+    .pf-card::before,
+    .pf-link,
+    .pf-link::before,
+    .pf-tag,
+    .pf-icon {
+        transition: none;
+    }
+
+    .pf-card:hover,
+    .pf-card:focus-within {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   17. Dark mode (follows the device / browser setting)
+   Applies automatically when the device is in dark mode and
+   reverts to the original light styling when it switches back.
+   ========================================================= */
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        color-scheme: dark;
+    }
+
+    /* ---- Page ---- */
+    body {
+        color: #c3d6d6;
+        background: linear-gradient(to bottom, #0d1b1d, #11272a, #153033);
+    }
+
+    /* ---- Headings ---- */
+    h1, h2, h3 {
+        color: #e8f3f1;
+    }
+
+    h2 {
+        color: #5cc4cc;
+    }
+
+    h2::after {
+        background: #5cc4cc;
+    }
+
+    h2 + p {
+        color: #c3d6d6;
+    }
+
+    h4 {
+        color: #c7d66d;
+    }
+
+    /* ---- Header ---- */
+    header {
+        background-color: #172b2e;
+        border-bottom-color: #5cc4cc;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+        text-shadow: 0 0 10px rgba(92, 196, 204, 0.6), 0 0 20px rgba(92, 196, 204, 0.3);
+    }
+
+    header em {
+        color: #5cc4cc;
+    }
+
+    figure img {
+        border-color: #5cc4cc;
+        box-shadow: 0 0 15px rgba(92, 196, 204, 0.7), 0 0 30px rgba(92, 196, 204, 0.3);
+    }
+
+    figcaption {
+        color: #93adae;
+    }
+
+    /* ---- Navigation ---- */
+    nav {
+        border-top-color: rgba(255, 255, 255, 0.12);
+    }
+
+    nav a {
+        color: #c3d6d6;
+    }
+
+    nav a:hover {
+        background-color: rgba(92, 196, 204, 0.2);
+        color: #ffffff;
+    }
+
+    /* ---- Links ---- */
+    a {
+        color: #5cc4cc;
+    }
+
+    a:hover {
+        color: #8ee0e6;
+    }
+
+    a[href^="https"]::after {
+        color: #5cc4cc;
+    }
+
+    /* ---- Lines & cards ---- */
+    hr {
+        border-top-color: rgba(255, 255, 255, 0.12);
+    }
+
+    section {
+        background-color: #172b2e;
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ---- Inline text ---- */
+    strong {
+        color: #ffffff;
+    }
+
+    mark {
+        background-color: #e0c93a;
+        color: #1a1a1a;
+    }
+
+    sup {
+        color: #5cc4cc;
+    }
+
+    del {
+        color: #e58a80;
+    }
+
+    ins {
+        color: #5cc4cc;
+    }
+
+    small {
+        color: #93adae;
+    }
+
+    /* ---- Lists ---- */
+    ul ul li {
+        color: #93adae;
+    }
+
+    li:first-child {
+        color: #5cc4cc;
+    }
+
+    #skills > ul:last-of-type li {
+        border-color: #5cc4cc;
+        background-color: rgba(92, 196, 204, 0.15);
+        color: #e8f3f1;
+    }
+
+    /* ---- Definition list ---- */
+    dt {
+        color: #5cc4cc;
+    }
+
+    /* ---- Tables ---- */
+    table {
+        border-color: #5cc4cc;
+    }
+
+    caption {
+        color: #e8f3f1;
+    }
+
+    th,
+    td {
+        border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    th {
+        color: #5cc4cc;
+        background-color: rgba(92, 196, 204, 0.18);
+    }
+
+    tbody tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    tbody tr:nth-child(odd) {
+        background: rgba(255, 255, 255, 0.07);
+    }
+
+    tbody tr:hover {
+        background: rgba(92, 196, 204, 0.18);
+    }
+
+    tfoot td {
+        color: #e8f3f1;
+        background: rgba(92, 196, 204, 0.18);
+    }
+
+    td[colspan],
+    td[rowspan] {
+        color: #e8f3f1;
+        background-color: rgba(92, 196, 204, 0.25);
+    }
+
+    /* ---- Footer ---- */
+    footer {
+        background-color: #172b2e;
+        border-color: rgba(255, 255, 255, 0.08);
+        border-bottom-color: #5cc4cc;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .contact-list li {
+        border-color: rgba(92, 196, 204, 0.4);
+        background-color: rgba(92, 196, 204, 0.1);
+        color: #c3d6d6;
+    }
+
+    .contact-list span {
+        color: #5cc4cc;
+    }
+
+    .back-to-top {
+        border-color: #5cc4cc;
+    }
+
+    .back-to-top:hover {
+        background-color: #5cc4cc;
+        color: #0d1b1d;
+    }
+
+    .copyright {
+        border-top-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ---- Portfolio cards (design tokens) ---- */
+    #portfolio {
+        --card-bg: #172b2e;
+        --card-accent: #5cc4cc;
+        --card-accent-2: #a9bd4a;
+        --card-text: #c3d6d6;
+    }
+
+    .pf-card {
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .pf-card:hover,
+    .pf-card:focus-within {
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.6),
+                    0 0 25px color-mix(in srgb, var(--card-accent) 35%, transparent);
+    }
+
+    .pf-icon {
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    }
+
+    .pf-body h3 {
+        color: #e8f3f1;
+    }
+
+    .pf-tag {
+        color: #e8f3f1;
+    }
+
+    .pf-link:hover,
+    .pf-link:focus-visible {
+        color: #0d1b1d;
+    }
+
+    .pf-link:focus-visible {
+        outline-color: #e8f3f1;
+    }
+}
